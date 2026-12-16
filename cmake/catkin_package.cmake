@@ -401,7 +401,7 @@ function(_catkin_package)
   set(INSTALLSPACE TRUE)
 
   set(PROJECT_SPACE_DIR ${CMAKE_INSTALL_PREFIX})
-  set(PKG_INCLUDE_PREFIX "\\\${prefix}")
+  set(PKG_INCLUDE_PREFIX [[${prefix}]])
 
   # absolute path to include dir under install prefix if any include dir is set
   set(PROJECT_CMAKE_CONFIG_INCLUDE_DIRS "")
@@ -425,7 +425,8 @@ function(_catkin_package)
       list_append_unique(PROJECT_PKG_CONFIG_INCLUDE_DIRS "${idir}")
     else()
       list_append_unique(PROJECT_CMAKE_CONFIG_INCLUDE_DIRS "${CATKIN_GLOBAL_INCLUDE_DESTINATION}")
-      list_append_unique(PROJECT_PKG_CONFIG_INCLUDE_DIRS "${PKG_INCLUDE_PREFIX}/${CATKIN_GLOBAL_INCLUDE_DESTINATION}")
+      list_append_unique(PROJECT_PKG_CONFIG_INCLUDE_DIRS "@PREFIX@/${CATKIN_GLOBAL_INCLUDE_DESTINATION}")
+      string(REPLACE "@PREFIX@" "${PKG_INCLUDE_PREFIX}" PROJECT_PKG_CONFIG_INCLUDE_DIRS "${PROJECT_PKG_CONFIG_INCLUDE_DIRS}")
     endif()
   endforeach()
   if(PROJECT_DEPENDENCIES_INCLUDE_DIRS)
